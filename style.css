@@ -1,0 +1,166 @@
+.lobster-two-regular {
+  font-family: "Lobster Two", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.lobster-two-bold {
+  font-family: "Lobster Two", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.lobster-two-regular-italic {
+  font-family: "Lobster Two", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.lobster-two-bold-italic {
+  font-family: "Lobster Two", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+}
+
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: 40px;
+    font-family: "Lobster Two", sans-serif;
+}
+
+.header-nav-list {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.header-nav-list-item a {
+    display: inline-block;
+    position: relative;
+    text-decoration: none;
+    font: inherit;
+    color: black;
+    transition: transform 0.2s ease;
+}
+
+.header-nav-list-item a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    transition: width 0.3s ease;
+    background-color: rgb(196, 75, 105);
+}
+
+.header-nav-list-item a:hover::after {
+    width: 100%;
+}
+
+header {
+    background-color: rgb(253, 230, 246);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    width: 100%;
+}
+
+h1 {
+    transition: transform 0.3s ease;
+}
+
+h1:hover {
+    transform: rotate(5deg);
+}
+
+/* Базовые стили: телефон (0-600px) */
+.cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.cards-grid-item {
+    background-color: rgb(206, 199, 199);
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+.cards-grid-item-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background-color: #aaa;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.cards-grid-item-title {
+    font-size: 1rem;
+}
+
+.cards-grid-item-price {
+    font-size: 1.2rem;
+    color: #b34e7a;
+}
+
+.cards-grid-item__button {
+    margin-top: 15px;
+    padding: 8px 16px;
+    background-color: rgb(196, 75, 105);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.cards-grid-item__button:hover {
+    background-color: rgb(156, 45, 75);
+    transform: scale(1.02);
+}
+
+@media (max-width: 600px) {
+    .cards-grid-item-title {
+        font-size: 0.9rem;
+    }
+    .cards-grid-item-price {
+        font-size: 1rem;
+    }
+}
+
+/* Планшет: от 600px — 2 колонки */
+@media (min-width: 600px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+/* Десктоп: от 900px — 4 колонки */
+@media (min-width: 900px) {
+    .cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+}
+
+/* Широкий десктоп: от 1200px — ограничиваем ширину и центрируем */
+@media (min-width: 1200px) {
+    .cards-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        gap: 30px; /* уже есть, можно не повторять */
+    }
+}
